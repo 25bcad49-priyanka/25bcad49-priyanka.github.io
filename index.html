@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Priyanka R | Creative Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg1:#667eea;
+    --bg2:#764ba2;
+    --card:rgba(255,255,255,0.18);
+    --border:rgba(255,255,255,0.35);
+    --text:#ffffff;
+}
+
+body.light{
+    --bg1:#f5f7fa;
+    --bg2:#c3cfe2;
+    --card:rgba(255,255,255,0.7);
+    --border:rgba(0,0,0,0.2);
+    --text:#333;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(-45deg,var(--bg1),var(--bg2),#ff6ec4,#7873f5);
+    background-size:400% 400%;
+    animation:bgMove 15s ease infinite;
+    color:var(--text);
+    padding:30px;
+    overflow-x:hidden;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+
+/* Floating shapes */
+.shape{
+    position:absolute;
+    width:60px;
+    height:60px;
+    background:rgba(255,255,255,0.2);
+    border-radius:50%;
+    animation:float 10s infinite ease-in-out;
+}
+.shape:nth-child(1){top:10%;left:10%}
+.shape:nth-child(2){top:70%;left:80%;width:90px;height:90px}
+.shape:nth-child(3){top:40%;left:50%}
+
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-40px)}
+    100%{transform:translateY(0)}
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:var(--card);
+    backdrop-filter:blur(15px);
+    border:2px solid var(--border);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 30px 70px rgba(0,0,0,0.4);
+    animation:fadeIn 1.4s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.avatar{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin:auto;
+    background:linear-gradient(135deg,#ffeb3b,#ff9800);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.5rem;
+    font-weight:700;
+    color:#333;
+    margin-bottom:15px;
+}
+
+header h1{
+    font-size:3rem;
+}
+
+.typing{
+    font-size:1.1rem;
+    opacity:0.9;
+    min-height:24px;
+}
+
+.toggle{
+    position:absolute;
+    top:20px;
+    right:20px;
+    cursor:pointer;
+    font-size:1.2rem;
+}
+
+.section{
+    margin-bottom:40px;
+}
+
+.section h2{
+    color:#ffeb3b;
+    font-size:1.8rem;
+    margin-bottom:20px;
+}
+
+.card{
+    background:var(--card);
+    border:2px solid var(--border);
+    border-radius:20px;
+    padding:20px;
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.02);
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+/* Skills */
+.skill{
+    margin-bottom:15px;
+}
+.bar{
+    background:rgba(255,255,255,0.3);
+    border-radius:20px;
+    overflow:hidden;
+}
+.bar div{
+    height:10px;
+    width:0;
+    background:linear-gradient(135deg,#ffeb3b,#ff9800);
+    transition:1.5s;
+}
+
+/* Projects */
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:15px;
+}
+
+/* Contacts */
+.contacts a{
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:30px;
+    background:#ffeb3b;
+    color:#333;
+    text-decoration:none;
+    margin-right:10px;
+    font-weight:600;
+    transition:0.3s;
+}
+.contacts a:hover{
+    transform:scale(1.1);
+    background:#fff176;
+}
+
+footer{
+    text-align:center;
+    opacity:0.8;
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="shape"></div>
+<div class="shape"></div>
+<div class="shape"></div>
+
+<div class="toggle" onclick="toggleMode()">🌙</div>
+
+<div class="container">
+
+<header>
+    <div class="avatar">PR</div>
+    <h1>Priyanka R</h1>
+    <div class="typing" id="typing"></div>
+</header>
+
+<section class="section">
+<h2>🌸 About Me</h2>
+<div class="card">
+Motivated BCA student passionate about web development, programming and creative UI design.
+I love turning ideas into interactive digital experiences and constantly learning new technologies.
+</div>
+</section>
+
+<section class="section">
+<h2>📌 Personal Info</h2>
+<div class="grid">
+<div class="card">📅 DOB<br><b>07-01-2008</b></div>
+<div class="card">🎓 Course<br><b>BCA</b></div>
+<div class="card">📍 Location<br><b>India</b></div>
+</div>
+</section>
+
+<section class="section">
+<h2>💻 Skills</h2>
+<div class="skill">HTML<div class="bar"><div data-width="90%"></div></div></div>
+<div class="skill">Python<div class="bar"><div data-width="85%"></div></div></div>
+<div class="skill">C Programming<div class="bar"><div data-width="80%"></div></div></div>
+<div class="skill">Java<div class="bar"><div data-width="75%"></div></div></div>
+<div class="skill">DBMS / SQL<div class="bar"><div data-width="88%"></div></div></div>
+</section>
+
+<section class="section">
+<h2>📂 Projects</h2>
+<div class="projects">
+<div class="card">🌐 Personal Portfolio Website</div>
+<div class="card">🧮 Database Management System</div>
+<div class="card">🐍 Python Mini Applications</div>
+</div>
+</section>
+
+<section class="section">
+<h2>🎯 Interests</h2>
+<div class="grid">
+<div class="card">🎨 UI / UX Design</div>
+<div class="card">💡 Problem Solving</div>
+<div class="card">🚀 Learning New Tech</div>
+</div>
+</section>
+
+<section class="section">
+<h2>📬 Contact</h2>
+<div class="contacts">
+<a href="mailto:25bcad49@kristujayanti.com">📧 Email</a>
+<a href="https://www.linkedin.com/in/priyanka-r-09464839a" target="_blank">🔗 LinkedIn</a>
+</div>
+</section>
+
+<footer>
+© 2026 | Designed with ❤️ by Priyanka R
+</footer>
+
+</div>
+
+<script>
+/* Typing Effect */
+const text = ["BCA Student","Web Developer","Tech Enthusiast","Future Software Engineer"];
+let i=0,j=0,del=false;
+const typing=document.getElementById("typing");
+
+function type(){
+    typing.textContent=text[i].substring(0,j);
+    if(!del && j++===text[i].length+5) del=true;
+    if(del && j--===0){ del=false; i=(i+1)%text.length;}
+}
+setInterval(type,120);
+
+/* Skill Animation */
+window.onload=()=>{
+    document.querySelectorAll('.bar div').forEach(b=>{
+        b.style.width=b.getAttribute('data-width');
+    });
+}
+
+/* Dark Light Mode */
+function toggleMode(){
+    document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
